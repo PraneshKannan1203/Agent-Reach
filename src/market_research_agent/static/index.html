@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClickPost Research Agent</title><style>
+body{font:16px system-ui,sans-serif;background:#f4f6fa;color:#192230;margin:0}main{max-width:980px;margin:40px auto;padding:0 18px}.panel{background:white;padding:24px;border-radius:14px;margin:16px 0;box-shadow:0 6px 24px #14243a10}h1{margin-bottom:4px}.muted{color:#697586}label{display:block;font-weight:600;margin:14px 0 5px}input,textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid #cbd3df;border-radius:7px;font:inherit}textarea{min-height:72px}button{margin-top:18px;background:#155eef;color:white;border:0;padding:11px 16px;border-radius:7px;font:inherit;cursor:pointer}.run{border-top:1px solid #e4e8ef;padding:12px 0}.tag{font-size:12px;background:#fff4ce;padding:3px 8px;border-radius:10px}pre{white-space:pre-wrap}
+</style></head><body><main><h1>ClickPost Market Research Agent</h1><p class="muted">Project scaffold · brief and history work; live research collection is not connected yet.</p>
+<section class="panel"><h2>New research brief</h2><form id="brief">
+<label>Company</label><input name="company" value="ClickPost" required>
+<label>Competitors (comma separated)</label><input name="competitors" placeholder="Add companies to compare">
+<label>Geography</label><input name="geography" value="India">
+<label>Time period</label><input name="time_period" placeholder="e.g. last 12 months">
+<label>Research questions (one per line)</label><textarea name="research_questions" placeholder="What products are changing?&#10;What customer pain points appear repeatedly?"></textarea>
+<button>Create brief</button></form><p id="message" class="muted"></p></section>
+<section class="panel"><h2>Saved research history</h2><div id="runs" class="muted">Loading…</div></section>
+<script>
+const form=document.querySelector('#brief'),msg=document.querySelector('#message'),runs=document.querySelector('#runs');
+form.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(form);const split=v=>v.split(/\n|,/).map(x=>x.trim()).filter(Boolean);const body={company:f.get('company'),competitors:split(f.get('competitors')),geography:f.get('geography'),time_period:f.get('time_period')||null,research_questions:split(f.get('research_questions'))};msg.textContent='Saving brief…';try{const r=await fetch('/api/v1/research-runs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());msg.textContent='Brief saved. Connect collectors and analysis to run research.';form.reset();form.elements.company.value='ClickPost';form.elements.geography.value='India';await load()}catch(err){msg.textContent='Could not save: '+err.message}});
+async function load(){try{const r=await fetch('/api/v1/research-runs');const d=await r.json();runs.innerHTML=d.items.length?d.items.map(x=>`<div class="run"><b>${esc(x.brief.company)}</b> · ${esc(x.brief.geography)} · <span class="tag">${esc(x.status)}</span><p>${esc(x.brief.competitors.join(', ')||'No competitors added')}</p><small>${new Date(x.created_at).toLocaleString()}</small><p class="muted">${esc(x.note)}</p></div>`).join(''):'No saved briefs yet.'}catch(e){runs.textContent='Could not load saved history.'}}function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}load();
+</script></main></body></html>
