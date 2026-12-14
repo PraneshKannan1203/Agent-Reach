@@ -65,13 +65,14 @@ Help a researcher investigate ClickPost and its competitive market using public,
 ## Current MVP implementation
 
 - Briefs are persisted in SQLite and can be retrieved with their source records and report.
-- A Wikipedia public API adapter searches up to eight requested companies and stores linked excerpts, retrieval timestamps, last-edit timestamps, and content hashes.
-- The report cites every included excerpt by evidence ID and marks unsupported report sections as not assessed.
+- Agent Reach's public web search adapter and a Wikipedia public API adapter search up to eight requested companies and store linked excerpts, timestamps, and content hashes.
+- The Agent Reach adapter calls only the public `web search` action; it does not log in, access optional channels, or fetch complete linked pages.
+- The report cites every included excerpt by evidence ID, shows publication dates when supplied, and marks unsupported report sections as not assessed.
 - Adapter failures and zero-result runs are retained in source status and shown to the user.
 
 ## Still required for a useful market-research release
 
-- At least one broader public search/source provider and corroborating sources beyond Wikipedia.
+- Full-page retrieval and corroborating sources beyond search-result snippets/Wikipedia.
 - Evidence normalization and deduplication across sources, with explicit publication dates when providers expose them.
 - Structured claim extraction and citation-coverage checks before any generated analysis.
 - Validated product, customer, geography, integration, pricing, and positioning comparisons.

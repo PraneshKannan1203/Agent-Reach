@@ -15,8 +15,8 @@
 
 ## Phase 2 — Broaden real evidence
 
-- Add permitted search, company-site, and industry sources beyond the current Wikipedia adapter.
-- Add Agent Reach for selected channels where it helps and where access is authorized.
+- Add Agent Reach page-reading and selected public channels where they help and where access is authorized.
+- Add permitted company-site and industry sources beyond public web search.
 - Preserve source-specific publication dates, provenance, excerpts, and collection errors.
 - Add cross-source duplicate detection and corroboration.
 

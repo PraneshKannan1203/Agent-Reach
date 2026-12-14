@@ -101,7 +101,7 @@ def save_research_results(
     status: RunStatus,
     note: str,
     documents: list[SourceDocument],
-    source_status: SourceStatus,
+    source_statuses: list[SourceStatus],
     report: str,
 ) -> None:
     with _connect() as conn:
@@ -122,15 +122,17 @@ def save_research_results(
                     document.retrieved_at.isoformat(), document.excerpt, document.content_hash,
                 ),
             )
-        conn.execute(
-            """INSERT OR REPLACE INTO source_statuses
-            (run_id, source_name, status, result_count, error_message, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?)""",
-            (
-                run_id, source_status.source_name, source_status.status, source_status.result_count,
-                source_status.error_message, source_status.updated_at.isoformat(),
-            ),
-        )
+        for source_status in source_statuses:
+            conn.execute(
+                """INSERT OR REPLACE INTO source_statuses
+                (run_id, source_name, status, result_count, error_message, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?)""",
+                (
+                    run_id, source_status.source_name, source_status.status,
+                    source_status.result_count, source_status.error_message,
+                    source_status.updated_at.isoformat(),
+                ),
+            )
         conn.execute(
             "INSERT OR REPLACE INTO research_reports VALUES (?, ?, ?)",
             (run_id, report, datetime.now(timezone.utc).isoformat()),

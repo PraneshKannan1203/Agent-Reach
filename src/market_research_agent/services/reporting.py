@@ -6,7 +6,7 @@ from market_research_agent.schemas import ResearchBriefCreate, SourceDocument, S
 def build_report(
     brief: ResearchBriefCreate,
     documents: list[SourceDocument],
-    source_status: SourceStatus,
+    source_statuses: list[SourceStatus],
 ) -> str:
     """Build a citation-linked evidence report without synthesizing unsupported claims."""
     by_subject: dict[str, list[tuple[int, SourceDocument]]] = defaultdict(list)
@@ -22,7 +22,7 @@ def build_report(
         f"- Geography requested: {brief.geography}",
         f"- Time period requested: {brief.time_period or 'Not specified'}",
         f"- Retrieved evidence pages: {len(documents)}",
-        "- Source used: English Wikipedia public API",
+        "- Sources used: " + (", ".join(sorted({source.source_name for source in source_statuses})) or "None"),
         "",
         "## Research questions",
         "",
@@ -67,16 +67,23 @@ def build_report(
         ])
 
     lines.extend(["", "## Evidence gaps and collection limitations", ""])
-    if source_status.error_message:
-        lines.append(f"- Collection status: {source_status.status}. {source_status.error_message}")
+    for source_status in source_statuses:
+        if source_status.error_message:
+            lines.append(
+                f"- {source_status.source_name} status: {source_status.status}. "
+                f"{source_status.error_message}"
+            )
     if not documents:
         lines.append("- No evidence pages were returned for this run.")
     lines.extend([
-        "- This MVP uses one public encyclopedia source and may return no page for a company.",
+        "- Public search results and snippets can be incomplete, stale, or unavailable; verify "
+        "important claims against the linked original pages.",
+        "- Agent Reach's current integration searches the public web and stores returned result "
+        "snippets; it does not fetch the complete linked article or use optional/login channels.",
         "- The source's last-edit timestamp is shown where available; it is not represented as "
         "the original publication date.",
         "- Geography and time period are captured as requested scope but are not filters in this "
-        "single-source MVP.",
+        "MVP.",
         "- No paywalled, login-restricted, or private source was accessed.",
         "",
         "## Sources and evidence excerpts",
@@ -86,12 +93,14 @@ def build_report(
         lines.append("No source records are available.")
     for index, document in enumerate(ordered_documents, start=1):
         updated = document.source_updated_at.isoformat() if document.source_updated_at else "Unknown"
+        published = document.published_at.isoformat() if document.published_at else "Unknown"
         lines.extend([
             f"### [E{index}] {document.title or 'Untitled page'}",
             "",
             f"- Subject searched: {document.subject}",
             f"- Publisher: {document.publisher or document.source_name}",
             f"- URL: {document.url or 'Unavailable'}",
+            f"- Published: {published}",
             f"- Source last updated: {updated}",
             f"- Retrieved: {document.retrieved_at.isoformat()}",
             "",

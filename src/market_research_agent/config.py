@@ -25,7 +25,7 @@ class Settings:
     database_url: str = os.getenv("DATABASE_URL", "sqlite:///./data/research.db")
     openai_api_key: str | None = os.getenv("OPENAI_API_KEY")
     openai_model: str | None = os.getenv("OPENAI_MODEL")
-    agent_reach_enabled: bool = os.getenv("AGENT_REACH_ENABLED", "false").lower() == "true"
+    agent_reach_enabled: bool = os.getenv("AGENT_REACH_ENABLED", "true").lower() == "true"
     agent_reach_command: str = os.getenv("AGENT_REACH_COMMAND", "agent-reach")
     apify_api_token: str | None = os.getenv("APIFY_API_TOKEN")
     log_level: str = os.getenv("LOG_LEVEL", "INFO")
