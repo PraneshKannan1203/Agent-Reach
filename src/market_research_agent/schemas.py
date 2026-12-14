@@ -9,6 +9,7 @@ class RunStatus(str, Enum):
     collecting = "collecting"
     analyzing = "analyzing"
     completed = "completed"
+    partial = "partial"
     failed = "failed"
 
 
@@ -29,6 +30,9 @@ class ResearchRun(BaseModel):
     brief: ResearchBriefCreate
     created_at: datetime
     note: str
+    sources: list["SourceDocument"] = Field(default_factory=list)
+    source_statuses: list["SourceStatus"] = Field(default_factory=list)
+    report: str | None = None
 
 
 class ResearchRunList(BaseModel):
@@ -39,14 +43,25 @@ class ResearchRunList(BaseModel):
 class SourceDocument(BaseModel):
     id: str
     run_id: str
+    citation_id: str | None = None
+    subject: str = ""
     source_name: str
     url: str | None = None
     title: str | None = None
     publisher: str | None = None
     published_at: datetime | None = None
+    source_updated_at: datetime | None = None
     retrieved_at: datetime
     excerpt: str
     content_hash: str | None = None
+
+
+class SourceStatus(BaseModel):
+    source_name: str
+    status: str
+    result_count: int = 0
+    error_message: str | None = None
+    updated_at: datetime
 
 
 class EvidenceClaim(BaseModel):

@@ -17,7 +17,7 @@ Help a researcher investigate ClickPost and its competitive market using public,
 - Geography / market (for example, India)
 - Time window (start and end dates, optional)
 - Research goals and focus areas
-- Source selection (future: web, Agent Reach channels, Apify, uploaded documents)
+- Source selection (current MVP: Wikipedia public API; future: web, Agent Reach channels, Apify, uploaded documents)
 
 ## MVP report sections
 
@@ -62,10 +62,26 @@ Help a researcher investigate ClickPost and its competitive market using public,
 - Fully autonomous strategic decisions
 - Multi-tenant production security and billing
 
+## Current MVP implementation
+
+- Briefs are persisted in SQLite and can be retrieved with their source records and report.
+- A Wikipedia public API adapter searches up to eight requested companies and stores linked excerpts, retrieval timestamps, last-edit timestamps, and content hashes.
+- The report cites every included excerpt by evidence ID and marks unsupported report sections as not assessed.
+- Adapter failures and zero-result runs are retained in source status and shown to the user.
+
+## Still required for a useful market-research release
+
+- At least one broader public search/source provider and corroborating sources beyond Wikipedia.
+- Evidence normalization and deduplication across sources, with explicit publication dates when providers expose them.
+- Structured claim extraction and citation-coverage checks before any generated analysis.
+- Validated product, customer, geography, integration, pricing, and positioning comparisons.
+- Historical-run comparison and report export.
+- Provider/source policy review; access must respect source terms, robots/access controls, privacy, and retention requirements.
+
 ## Acceptance criteria for a useful MVP
 
 - A user can define a company and competitors and save the brief.
-- At least one live public source adapter returns dated, linked evidence.
+- At least one live public source adapter returns linked evidence with retrieval and source-update dates where available.
 - A generated report links important findings to evidence records.
 - The user can reopen an older run and see its creation date and scope.
 - Failed or unavailable sources are disclosed rather than silently omitted.

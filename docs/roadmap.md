@@ -6,18 +6,19 @@
 - Decide the time window and report audience.
 - Write a short list of questions the report must answer.
 
-## Phase 1 — Make the scaffold yours
+## Phase 1 — Run the local MVP
 
 - Review product requirements and edit report fields.
 - Run the local UI and API.
-- Add sample source records (clearly labelled as sample) to validate display and report layout.
+- Run the local UI and API.
+- Submit a research brief and inspect its source records, report, and collection status.
 
-## Phase 2 — Collect real evidence
+## Phase 2 — Broaden real evidence
 
-- Implement a web search/page reader adapter.
-- Add Agent Reach for selected channels where it helps.
-- Store URL, title, publisher, published/retrieved dates, excerpt, and collection errors.
-- Add duplicate detection and source limits.
+- Add permitted search, company-site, and industry sources beyond the current Wikipedia adapter.
+- Add Agent Reach for selected channels where it helps and where access is authorized.
+- Preserve source-specific publication dates, provenance, excerpts, and collection errors.
+- Add cross-source duplicate detection and corroboration.
 
 ## Phase 3 — Analyze and cite
 

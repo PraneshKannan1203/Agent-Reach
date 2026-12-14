@@ -13,7 +13,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="ClickPost Market Research Agent", version="0.1.0",
-              description="Starter scaffold. Research collection and analysis are not connected yet.",
+              description="Cited public-source research MVP with SQLite run history.",
               lifespan=lifespan)
 app.include_router(router)
 STATIC_DIR = Path(__file__).parent / "static"
